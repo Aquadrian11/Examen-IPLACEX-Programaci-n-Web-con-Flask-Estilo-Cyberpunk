@@ -1,0 +1,312 @@
+/* ==========================================
+   ESTILO CIBERPUNK NEÓN + CIUDAD ARCADE
+   ========================================== */
+
+/* --- Reset y configuración de pantalla --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    /* Fondo con el Sol Synthwave (rosa) y el cielo nocturno (morado a negro) */
+    background-color: #05050a;
+    background-image:
+        radial-gradient(circle at 50% 50%, #ff007f 0%, #ff007f 15%, transparent 15.5%),
+        radial-gradient(circle at 50% 100%, #200044 0%, #05050a 60%);
+    color: #00ffcc;
+    font-family: 'Consolas', 'Courier New', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+}
+
+/* --- Efecto retro de líneas de escaneo de monitor CRT --- */
+html::before {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+                linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 99999;
+    background-size: 100% 4px, 6px 100%;
+    pointer-events: none;
+}
+
+/* --- LA CIUDAD CIBERPUNK EN EL HORIZONTE --- */
+body::before {
+    content: "";
+    position: fixed;
+    bottom: 50vh;
+    left: 0;
+    width: 100%;
+    height: 40vh;
+    background-image:
+        linear-gradient(#0a0a1a, #0a0a1a),
+        linear-gradient(#0a0a1a, #0a0a1a),
+        linear-gradient(#0a0a1a, #0a0a1a),
+        linear-gradient(#0a0a1a, #0a0a1a),
+        linear-gradient(#0a0a1a, #0a0a1a),
+        linear-gradient(#0a0a1a, #0a0a1a),
+        linear-gradient(#0a0a1a, #0a0a1a);
+    background-size:
+        10vw 25vh,
+        15vw 35vh,
+        8vw 15vh,
+        18vw 40vh,
+        12vw 28vh,
+        9vw 18vh,
+        14vw 32vh;
+    background-position:
+        2vw 100%,
+        15vw 100%,
+        32vw 100%,
+        45vw 100%,
+        65vw 100%,
+        80vw 100%,
+        92vw 100%;
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 -4px 8px #00ffcc);
+    z-index: -2;
+}
+
+/* --- EL SUELO ARCADE (Cuadrícula 3D animada) --- */
+body::after {
+    content: "";
+    position: fixed;
+    bottom: 0;
+    left: -50%;
+    width: 200%;
+    height: 50vh;
+    background-image:
+        linear-gradient(to top, rgba(255, 0, 127, 0.8) 2px, transparent 2px),
+        linear-gradient(to right, rgba(0, 255, 204, 0.4) 2px, transparent 2px);
+    background-size: 50px 50px;
+    transform: perspective(300px) rotateX(75deg);
+    transform-origin: top;
+    z-index: -1;
+    animation: avanzarGrid 2s linear infinite;
+    box-shadow: inset 0 20px 50px #05050a;
+}
+
+@keyframes avanzarGrid {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 50px; }
+}
+
+/* --- CONTENEDOR DEL MENÚ PRINCIPAL --- */
+.menu-container {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+/* Botones Grandes Cuadrados Cyberpunk */
+.btn-cyber {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 250px;
+    height: 250px;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    transition: all 0.3s ease-in-out;
+    background: rgba(10, 10, 20, 0.7);
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+}
+
+.btn-cyber:active {
+    transform: translateY(2px) scale(0.96);
+    box-shadow: 0 0 10px currentColor, inset 0 0 20px rgba(255, 255, 255, 0.4);
+    transition: all 0.1s ease;
+}
+
+/* Ejercicio 1: Morado / Magenta Neón */
+.btn-morado-neon {
+    color: #ff007f;
+    border: 4px solid #ff007f;
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.4), inset 0 0 15px rgba(255, 0, 127, 0.3);
+    text-shadow: 0 0 8px #ff007f;
+}
+
+.btn-morado-neon:hover {
+    background: #ff007f;
+    color: #05050a;
+    box-shadow: 0 0 40px #ff007f, inset 0 0 20px rgba(255, 255, 255, 0.6);
+    text-shadow: none;
+    transform: translateY(-5px);
+}
+
+/* Ejercicio 2: Verde Neón Radioactivo */
+.btn-verde-neon {
+    color: #39ff14;
+    border: 4px solid #39ff14;
+    box-shadow: 0 0 15px rgba(57, 255, 20, 0.4), inset 0 0 15px rgba(57, 255, 20, 0.3);
+    text-shadow: 0 0 8px #39ff14;
+}
+
+.btn-verde-neon:hover {
+    background: #39ff14;
+    color: #05050a;
+    box-shadow: 0 0 40px #39ff14, inset 0 0 20px rgba(255, 255, 255, 0.6);
+    text-shadow: none;
+    transform: translateY(-5px);
+}
+
+/* --- CONTENEDOR DE FORMULARIOS --- */
+.form-container {
+    background: rgba(12, 12, 25, 0.85);
+    border: 2px solid #00ffcc;
+    box-shadow: 0 0 30px rgba(0, 255, 204, 0.2);
+    padding: 40px;
+    width: 460px;
+    text-align: center;
+    z-index: 10;
+    position: relative;
+    backdrop-filter: blur(8px);
+}
+
+.form-container h2 {
+    color: #00ffcc;
+    font-size: 26px;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 35px;
+    text-shadow: 0 0 10px #00ffcc;
+}
+
+.form-group {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    color: #ff007f;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    text-shadow: 0 0 5px rgba(255, 0, 127, 0.5);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    background: #0f0f1e;
+    border: 1px solid #00ffcc;
+    color: #ffffff;
+    font-family: 'Consolas', monospace;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    border-color: #ff007f;
+    box-shadow: 0 0 15px #ff007f;
+}
+
+/* Botón de envío estilizado */
+.btn-submit-cyber {
+    width: 100%;
+    padding: 14px;
+    background: transparent;
+    color: #00ffcc;
+    border: 2px solid #00ffcc;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 255, 204, 0.2);
+}
+
+.btn-submit-cyber:hover {
+    background: #00ffcc;
+    color: #05050a;
+    box-shadow: 0 0 25px #00ffcc;
+}
+
+.btn-submit-cyber:active {
+    transform: scale(0.96);
+    box-shadow: 0 0 10px #00ffcc, inset 0 0 10px rgba(0, 255, 204, 0.5);
+    background: rgba(0, 255, 204, 0.2);
+    transition: all 0.1s ease;
+}
+
+/* --- BLOQUE DE RESULTADOS FUTURISTA CORREGIDO --- */
+.resultados-cyber {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(12, 12, 25, 0.8);
+    border: 2px solid #00ffcc;
+    border-left: 5px solid #ff007f;
+    text-align: left;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 15px rgba(0, 255, 204, 0.2);
+}
+
+.resultados-cyber p {
+    margin-bottom: 12px;
+    font-size: 15px;
+    color: #ffffff;
+    letter-spacing: 1px;
+    text-shadow: none;
+}
+
+/* Clases dinámicas: solo para textos resaltados */
+.texto-exito {
+    color: #39ff14 !important;
+    text-shadow: 0 0 8px #39ff14 !important;
+    background: transparent !important;
+}
+
+.texto-error {
+    color: #ff003c !important;
+    text-shadow: 0 0 8px #ff003c !important;
+    background: transparent !important;
+}
+
+/* --- BOTÓN DE RETORNO AL MENÚ --- */
+.btn-return-cyber {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 10px 20px;
+    background: transparent;
+    color: #ff007f;
+    border: 1px solid #ff007f;
+    font-size: 14px;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 5px rgba(255, 0, 127, 0.2);
+}
+
+.btn-return-cyber:hover {
+    background: #ff007f;
+    color: #05050a;
+    box-shadow: 0 0 15px #ff007f;
+}
+
+.btn-return-cyber:active {
+    transform: scale(0.96);
+}

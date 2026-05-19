@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cálculo de Compras - Terminal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+    <div class="form-container">
+        <h2>Cálculo de compras</h2>
+        <form method="POST">
+            <div class="form-group">
+                <label>Ingresa tu nombre</label>
+                <input type="text" name="nombre" autocomplete="off" required>
+            </div>
+
+            <div class="form-group">
+                <label>Ingresa tu edad</label>
+                <input type="number" name="edad" min="1" required>
+            </div>
+
+            <div class="form-group">
+                <label>Cantidad de tarros de pintura</label>
+                <input type="number" name="cantidad" min="1" required>
+            </div>
+
+            <button type="submit" class="btn-submit-cyber">Calcular</button>
+        </form>
+
+        {% if calculado %}
+            <div class="resultados-cyber">
+                <p>Nombre del cliente: <strong class="texto-exito">{{ nombre }}</strong></p>
+                <p>Total sin descuento: ${{ total_sin_descuento }}</p>
+
+                {% if monto_descuento > 0 %}
+                    <p>Descuento aplicado: <strong class="texto-exito">{{ porcentaje }}%</strong></p>
+                    <p>El descuento es: <strong class="texto-exito">${{ monto_descuento }}</strong></p>
+                    <p>El total a pagar es de: <strong class="texto-exito">${{ total_pagar }}</strong></p>
+                {% else %}
+                    <p>Descuento aplicado: <strong class="texto-error">{{ porcentaje }}%</strong></p>
+                    <p>El descuento es: <strong class="texto-error">${{ monto_descuento }}</strong></p>
+                    <p>El total a pagar es de: <strong class="texto-error">${{ total_pagar }}</strong></p>
+                {% endif %}
+            </div>
+        {% endif %}
+
+        <a href="/" class="btn-return-cyber">Volver al Menú Principal</a>
+    </div>
+</body>
+</html>
